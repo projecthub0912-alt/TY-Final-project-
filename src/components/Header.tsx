@@ -7,7 +7,7 @@ import NotificationCenter from "@/components/NotificationCenter";
 
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { currentUser, logout } = useAuth();
+  const { currentUser, logout, role } = useAuth();
   const navigate = useNavigate();
 
   const handleLogout = async () => {
@@ -57,7 +57,7 @@ const Header = () => {
               </a>
             ))}
             {currentUser && (
-              <Link to="/dashboard" className="nav-link text-sm lg:text-base font-medium">Dashboard</Link>
+              <Link to={role === 'admin' ? "/admin-dashboard" : "/dashboard"} className="nav-link text-sm lg:text-base font-medium">Dashboard</Link>
             )}
           </nav>
 
@@ -116,7 +116,7 @@ const Header = () => {
               ))}
               {currentUser && (
                 <Link
-                  to="/dashboard"
+                  to={role === 'admin' ? "/admin-dashboard" : "/dashboard"}
                   className="nav-link text-base py-2"
                   onClick={() => setMobileMenuOpen(false)}
                 >

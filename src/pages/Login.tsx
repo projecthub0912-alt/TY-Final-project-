@@ -22,17 +22,18 @@ const Login = () => {
     const [role, setRole] = useState<'user' | 'admin'>('user');
     const navigate = useNavigate();
 
-    const { currentUser } = useAuth();
+    const { currentUser, role: authRole, loading: authLoading } = useAuth();
 
     useEffect(() => {
-        if (currentUser) {
-            // Already logged in, redirect based on role or just to dashboard
-            // We can't know the DB role easily here without fetching, so default to dashboard
-            // The dashboard itself can handle redirection if needed or just show the user view
+        if (!authLoading && currentUser) {
             console.log("User already logged in, redirecting...", currentUser);
-            navigate("/dashboard");
+            if (authRole === 'admin') {
+                navigate("/admin-dashboard");
+            } else {
+                navigate("/dashboard");
+            }
         }
-    }, [currentUser, navigate]);
+    }, [currentUser, authRole, authLoading, navigate]);
 
     const handleLogin = async (e: React.FormEvent) => {
         e.preventDefault();
